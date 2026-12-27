@@ -167,7 +167,7 @@ object TTAdManagerHolder {
                 override fun getMediationPrivacyConfig(): IMediationPrivacyConfig? {
                     return object : MediationPrivacyConfig() {
                         override fun isCanUseOaid(): Boolean {
-                            return androidPrivacy["isCanUsePhoneState"] as Boolean
+                            return (androidPrivacy["isCanUseOaid"] as? Boolean) ?: false
                         }
 
                         //是否限制个性化推荐接口

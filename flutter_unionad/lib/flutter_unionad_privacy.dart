@@ -14,6 +14,7 @@ class AndroidPrivacy {
   bool? isCanUseWifiState;
   String? macAddress;
   bool? isCanUseWriteExternal;
+  bool? isCanUseOaid;
   String? oaid;
   bool? alist;
   bool? isCanUseAndroidId;
@@ -42,6 +43,8 @@ class AndroidPrivacy {
   ///
   ///isCanUseWriteExternal 是否允许SDK主动使用WRITE_EXTERNAL_STORAGE权限
   ///
+  ///isCanUseOaid 是否允许SDK获取OAID true允许 false不允许（默认false，与isCanUsePhoneState解耦）
+  ///
   ///oaid 开发者可以传入oaid
   ///
   ///alist 是否允许SDK主动获取设备上应用安装列表的采集权限
@@ -65,6 +68,7 @@ class AndroidPrivacy {
     this.isCanUseWifiState,
     this.macAddress,
     this.isCanUseWriteExternal,
+    this.isCanUseOaid,
     this.oaid,
     this.alist,
     this.isCanUseAndroidId,
@@ -85,6 +89,7 @@ class AndroidPrivacy {
     data['isCanUseWifiState'] = this.isCanUseWifiState ?? false;
     data['macAddress'] = this.macAddress ?? "";
     data['isCanUseWriteExternal'] = this.isCanUseWriteExternal ?? false;
+    data['isCanUseOaid'] = this.isCanUseOaid ?? false;
     data['oaid'] = this.oaid ?? "";
     data['alist'] = this.alist ?? false;
     data['isCanUseAndroidId'] = this.isCanUseAndroidId ?? false;
